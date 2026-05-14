@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClipBoard — Soundboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="site-header">
+      <div class="header-left">
+        <div class="logo-area">
+          <!-- Replace with: <img src="yourlogo.png" class="sb-logo-img" /> -->
+          <div class="logo-placeholder">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">Cleap</span>
+            <span class="logo-icon">◈</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="sound-counter">
+          <span id="sound-count">0</span>
+          <span class="counter-label">sounds</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SEARCH + FILTER BAR -->
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="Search sounds…" />
+        <button class="clear-btn" id="clear-btn" aria-label="Clear search">×</button>
+      </div>
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-cat="all">All</button>
+        <button class="pill" data-cat="meme">Meme</button>
+        <button class="pill" data-cat="intro">Intro</button>
+        <button class="pill" data-cat="outro">Outro</button>
+        <button class="pill" data-cat="plot">Plot</button>
+        <button class="pill" data-cat="phonk">Phonk </button>
+        <button class="pill" data-cat="kevinmc">Kevin MC</button>
+        <button class="pill" data-cat="podcasts">Podcast</button>
+        <button class="pill" data-cat="whoosh">Whoosh</button>
+        <button class="pill" data-cat="clicks">Clicks</button>
+        <button class="pill" data-cat="leastused">Least Used (plots)</button>
+        <button class="pill" data-cat="other">Other</button>
+      </div>
+    </div>
+
+    <!-- SOUND GRID -->
+    <main class="sound-grid" id="sound-grid">
+      <!-- Cards injected by script.js -->
+    </main>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state hidden" id="empty-state">
+      <span class="empty-icon">◌</span>
+      <p>No sounds found</p>
+    </div>
+
+    <!-- NOW PLAYING BAR -->
+    <div class="now-playing-bar hidden" id="now-playing-bar">
+      <div class="np-inner">
+        <div class="np-pulse">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span class="np-label" id="np-label">Playing…</span>
+        <button class="np-stop" id="np-stop">■ Stop</button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>ClipBoard &mdash; your personal SFX arsenal</p>
+    </footer>
+
+  </div>
+
+  <script src="sounds.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
